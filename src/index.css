@@ -1,0 +1,51 @@
+/* SarkariSaathi — Global Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Noto Sans Devanagari', 'Segoe UI', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: #e8e8e8;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Global button press feedback */
+button:active {
+  transform: scale(0.97) !important;
+  transition: transform 0.1s ease !important;
+}
+
+/* Results card hover lift */
+.scheme-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.scheme-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+/* Staggered fade-in for result cards */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.result-fade-in {
+  animation: fadeInUp 0.4s ease forwards;
+  opacity: 0;
+}

@@ -1,52 +1,88 @@
 import { useState, useEffect } from 'react';
+import { T } from '../data/translations.js';
 
-const MESSAGES = {
-  hi: ['आपकी जानकारी जांच रहा हूं...','योजनाओं से मिला रहा हूं...','दस्तावेज़ सूची बना रहा हूं...','AI से बेहतर मिलान हो रहा है...','लगभग तैयार है...'],
-  en: ['Analyzing your profile...','Matching with schemes...','Preparing document list...','Getting smarter AI matches...','Almost ready...'],
-};
+const STEPS = [
+  { id: 1, icon: '🔍', key: 'loading_step1' },
+  { id: 2, icon: '📋', key: 'loading_step2' },
+  { id: 3, icon: '🤖', key: 'loading_step3' },
+  { id: 4, icon: '✅', key: 'loading_step4' },
+];
 
 function LoadingScreen({ lang }) {
-  const [msgIndex, setMsgIndex] = useState(0);
+  const [activeStep, setActiveStep] = useState(1);
+
   useEffect(() => {
-    const interval = setInterval(() => setMsgIndex((p) => (p + 1) % MESSAGES[lang].length), 1500);
+    let current = 1;
+    const interval = setInterval(() => {
+      if (current < 4) {
+        current += 1;
+        setActiveStep(current);
+      } else {
+        clearInterval(interval);
+      }
+    }, 500);
     return () => clearInterval(interval);
-  }, [lang]);
+  }, []);
 
   return (
-    <div style={S.wrapper}>
-      <div style={S.ringOuter}>
-        <div style={S.ringInner}>
-          <span style={S.icon}>🏛️</span>
+    <div style={styles.wrapper}>
+      <div style={styles.content}>
+        {/* Main Spinner */}
+        <div style={styles.spinnerWrap}>
+          <div style={styles.spinner} />
+          <div style={styles.spinnerIcon}>🏛️</div>
+        </div>
+
+        {/* Steps List */}
+        <div style={styles.stepsBox}>
+          {STEPS.map((step) => {
+            const isPast = activeStep > step.id;
+            const isCurrent = activeStep === step.id;
+            const isFuture = activeStep < step.id;
+
+            return (
+              <div key={step.id} style={styles.stepRow}>
+                <div style={{
+                  ...styles.stepIcon,
+                  background: isPast ? '#22C55E' : isCurrent ? '#FF6B35' : '#E5E7EB',
+                  color: isFuture ? 'transparent' : '#FFF',
+                  transform: isCurrent ? 'scale(1.1)' : 'scale(1)'
+                }}>
+                  {isPast ? '✓' : step.icon}
+                </div>
+                <span style={{
+                  ...styles.stepText,
+                  color: isCurrent ? '#1A1A1A' : isPast ? '#666' : '#9CA3AF',
+                  fontWeight: isCurrent ? 700 : 500
+                }}>
+                  {T[step.key][lang]}
+                </span>
+              </div>
+            );
+          })}
         </div>
       </div>
-      <p style={S.message} key={msgIndex}>{MESSAGES[lang][msgIndex]}</p>
-      <div style={S.dotsRow}>
-        <span style={S.dot} className="ld1" />
-        <span style={S.dot} className="ld2" />
-        <span style={S.dot} className="ld3" />
-      </div>
+
       <style>{`
-        @keyframes pulse { 0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:.7} }
-        @keyframes spin  { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
-        @keyframes fadeMsg { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
-        @keyframes bounce { 0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-8px);opacity:1} }
-        .ld1{animation:bounce 1.2s infinite 0.0s}
-        .ld2{animation:bounce 1.2s infinite 0.2s}
-        .ld3{animation:bounce 1.2s infinite 0.4s}
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
       `}</style>
     </div>
   );
 }
 
-const ACCENT = '#FF6B35';
-const S = {
-  wrapper:  { width:'100%',maxWidth:480,minHeight:'100vh',background:'#fff',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:28,padding:'40px 28px',boxSizing:'border-box' },
-  ringOuter:{ width:110,height:110,borderRadius:'50%',border:`3px solid ${ACCENT}30`,display:'flex',alignItems:'center',justifyContent:'center',animation:'pulse 2s ease-in-out infinite' },
-  ringInner:{ width:80,height:80,borderRadius:'50%',border:'3px solid transparent',borderTopColor:ACCENT,borderRightColor:ACCENT,display:'flex',alignItems:'center',justifyContent:'center',animation:'spin 1.4s linear infinite' },
-  icon:     { fontSize:30,animation:'spin 1.4s linear infinite reverse' },
-  message:  { fontSize:16,color:'#333',fontWeight:600,textAlign:'center',animation:'fadeMsg 0.4s ease',lineHeight:1.5,minHeight:48,display:'flex',alignItems:'center' },
-  dotsRow:  { display:'flex',gap:8 },
-  dot:      { display:'inline-block',width:10,height:10,borderRadius:'50%',background:ACCENT },
+const styles = {
+  wrapper: { width: '100%', maxWidth: 480, height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#F8F8F8', margin: '0 auto' },
+  content: { display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', padding: '32px' },
+  spinnerWrap: { position: 'relative', width: 80, height: 80, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 32 },
+  spinner: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: '4px solid #FFE4D6', borderTopColor: '#FF6B35', borderRadius: '50%', animation: 'spin 1s linear infinite' },
+  spinnerIcon: { fontSize: 32 },
+  stepsBox: { width: '100%', background: '#FFF', borderRadius: 16, padding: '24px', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', display: 'flex', flexDirection: 'column', gap: 16 },
+  stepRow: { display: 'flex', alignItems: 'center', gap: 16 },
+  stepIcon: { width: 32, height: 32, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 'bold', transition: 'all 0.3s ease' },
+  stepText: { fontSize: 15, transition: 'all 0.3s ease' }
 };
 
 export default LoadingScreen;

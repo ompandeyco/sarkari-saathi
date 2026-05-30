@@ -1,9 +1,10 @@
 // ============================================================
 // SarkariSaathi — Government Schemes Database
-// 15 schemes | Bilingual (Hindi + English)
+// 30 schemes | Bilingual (Hindi + English)
 // ============================================================
 
 const schemes = [
+  // ── Existing 15 Schemes ────────────────────────────
   {
     id: "pm_kisan",
     name_en: "PM Kisan Samman Nidhi",
@@ -13,11 +14,13 @@ const schemes = [
     eligibility:
       "Must be a farmer. Must own cultivable land. Annual family income must not exceed ₹2 lakh. Excludes institutional landholders, government employees, and income-tax payers.",
     documents: ["आधार कार्ड", "जमीन के कागज़ (खतौनी)", "बैंक पासबुक", "मोबाइल नंबर"],
+    documents_en: ["Aadhaar Card", "Land Documents (Khatauni)", "Bank Passbook", "Mobile Number"],
     apply_en: "Apply at your nearest Common Service Centre (CSC) or visit pmkisan.gov.in",
     apply_hi: "नजदीकी CSC केंद्र पर जाएं या pmkisan.gov.in पर ऑनलाइन आवेदन करें।",
     tags: ["farmer", "rural", "bpl"],
+    deadline: '2026-05-23',
+    apply_link: "https://pmkisan.gov.in/",
   },
-
   {
     id: "ayushman_bharat",
     name_en: "Ayushman Bharat – PM Jan Arogya Yojana",
@@ -27,11 +30,13 @@ const schemes = [
     eligibility:
       "Family listed in SECC-2011 database or has a ration card (BPL/NFSA). No restriction on family size or age. Both rural and urban poor are covered.",
     documents: ["आधार कार्ड", "राशन कार्ड", "परिवार के सभी सदस्यों का विवरण", "मोबाइल नंबर"],
+    documents_en: ["Aadhaar Card", "Ration Card", "Details of all family members", "Mobile Number"],
     apply_en: "Check eligibility at pmjay.gov.in or visit any empanelled hospital / Ayushman Mitra desk.",
     apply_hi: "pmjay.gov.in पर पात्रता जांचें या किसी भी सूचीबद्ध अस्पताल में आयुष्मान मित्र से मिलें।",
-    tags: ["bpl", "rural", "urban", "all"],
+    tags: ["bpl", "rural", "urban", "all", "insurance"],
+    deadline: 'monthly_renewal',
+    apply_link: "https://beneficiary.nha.gov.in/",
   },
-
   {
     id: "pm_awas_gramin",
     name_en: "PM Awas Yojana – Gramin (PMAY-G)",
@@ -41,11 +46,13 @@ const schemes = [
     eligibility:
       "Homeless rural family or living in kutcha/dilapidated house. Must be listed in SECC-2011 data. Priority to SC/ST, minorities, and women-headed households.",
     documents: ["आधार कार्ड", "बैंक पासबुक", "जॉब कार्ड (मनरेगा)", "जमीन की रसीद", "फोटो"],
+    documents_en: ["Aadhaar Card", "Bank Passbook", "Job Card (MGNREGA)", "Land Receipt", "Photo"],
     apply_en: "Contact your Gram Panchayat or visit pmayg.nic.in for application and status.",
     apply_hi: "अपनी ग्राम पंचायत से संपर्क करें या pmayg.nic.in पर आवेदन करें।",
     tags: ["bpl", "rural", "sc_st_obc", "women"],
+    deadline: '2025-03-31',
+    apply_link: "https://pmaymis.gov.in/",
   },
-
   {
     id: "mgnrega",
     name_en: "MGNREGA – Mahatma Gandhi National Rural Employment Guarantee Act",
@@ -55,11 +62,13 @@ const schemes = [
     eligibility:
       "Any adult member (18+) of a rural household willing to do unskilled manual work. Must apply for a Job Card through Gram Panchayat.",
     documents: ["आधार कार्ड", "निवास प्रमाण पत्र", "फोटो", "बैंक पासबुक"],
+    documents_en: ["Aadhaar Card", "Domicile Certificate", "Photo", "Bank Passbook"],
     apply_en: "Apply for a Job Card at your Gram Panchayat. Work is allocated within 15 days of demand.",
     apply_hi: "ग्राम पंचायत से जॉब कार्ड बनवाएं। मांग के 15 दिन में काम मिलेगा।",
     tags: ["rural", "bpl", "sc_st_obc", "all"],
+    deadline: 'always_open',
+    apply_link: "https://nrega.nic.in/",
   },
-
   {
     id: "pm_mudra",
     name_en: "PM Mudra Yojana (PMMY)",
@@ -69,11 +78,13 @@ const schemes = [
     eligibility:
       "Any Indian citizen aged 18+ running or planning a non-farm micro/small business. No minimum income required. Self-employed, artisans, traders, and small manufacturers are eligible.",
     documents: ["आधार कार्ड", "पैन कार्ड", "बैंक स्टेटमेंट (6 महीने)", "व्यवसाय का प्रमाण", "फोटो"],
+    documents_en: ["Aadhaar Card", "PAN Card", "Bank Statement (6 months)", "Business Proof", "Photo"],
     apply_en: "Apply at any bank, MFI, or NBFC. Use the Udyamimitra portal or visit mudra.org.in.",
     apply_hi: "किसी भी बैंक, MFI या NBFC में आवेदन करें। mudra.org.in पर ऑनलाइन भी कर सकते हैं।",
     tags: ["business", "urban", "rural", "sc_st_obc", "women", "artisan"],
+    deadline: '2026-06-05',
+    apply_link: "https://www.mudra.org.in/",
   },
-
   {
     id: "nsp_scholarship",
     name_en: "National Scholarship Portal (NSP) – Various Scholarships",
@@ -83,11 +94,13 @@ const schemes = [
     eligibility:
       "Student enrolled in a recognised school/college. Covers SC, ST, OBC, EWS/General, and minority students. Family income limit varies by scheme (typically ₹1–2.5 lakh/year).",
     documents: ["आधार कार्ड", "बैंक पासबुक", "जाति प्रमाण पत्र", "आय प्रमाण पत्र", "पिछली कक्षा की मार्कशीट", "स्कूल/कॉलेज का प्रमाण पत्र"],
+    documents_en: ["Aadhaar Card", "Bank Passbook", "Caste Certificate", "Income Certificate", "Previous Class Marksheet", "School/College Certificate"],
     apply_en: "Apply online at scholarships.gov.in before the annual deadline (usually October–November).",
     apply_hi: "scholarships.gov.in पर ऑनलाइन आवेदन करें। सामान्यतः अक्टूबर-नवंबर की समयसीमा होती है।",
     tags: ["student", "bpl", "sc_st_obc", "ews_general", "girl_child"],
+    deadline: '2025-03-31',
+    apply_link: "https://scholarships.gov.in/",
   },
-
   {
     id: "pm_ujjwala",
     name_en: "PM Ujjwala Yojana (PMUY)",
@@ -97,11 +110,13 @@ const schemes = [
     eligibility:
       "Adult woman (18+) from a BPL household. Must not have an existing LPG connection. Priority to SC/ST, PMAY beneficiaries, forest dwellers, and most backward classes.",
     documents: ["आधार कार्ड", "राशन कार्ड (BPL)", "बैंक पासबुक", "फोटो", "निवास प्रमाण पत्र"],
+    documents_en: ["Aadhaar Card", "Ration Card (BPL)", "Bank Passbook", "Photo", "Domicile Certificate"],
     apply_en: "Apply at nearest LPG distributor or online at pmuy.gov.in.",
     apply_hi: "नजदीकी LPG वितरक से या pmuy.gov.in पर ऑनलाइन आवेदन करें।",
     tags: ["women", "bpl", "rural", "sc_st_obc"],
+    deadline: 'always_open',
+    apply_link: "https://www.pmuy.gov.in/",
   },
-
   {
     id: "sukanya_samriddhi",
     name_en: "Sukanya Samriddhi Yojana (SSY)",
@@ -111,11 +126,13 @@ const schemes = [
     eligibility:
       "Parents or legal guardian can open account for a girl child under 10 years of age. Maximum 2 accounts per family (1 per girl child). No income limit.",
     documents: ["बालिका का जन्म प्रमाण पत्र", "माता/पिता का आधार कार्ड", "माता/पिता का पैन कार्ड", "फोटो"],
+    documents_en: ["Girl Child Birth Certificate", "Parents Aadhaar Card", "Parents PAN Card", "Photo"],
     apply_en: "Open account at any post office or authorised bank with a minimum deposit of ₹250.",
     apply_hi: "किसी भी पोस्ट ऑफिस या अधिकृत बैंक में ₹250 की न्यूनतम जमा राशि से खाता खोलें।",
     tags: ["girl_child", "women", "all"],
+    deadline: 'monthly_renewal',
+    apply_link: "https://www.indiapost.gov.in/",
   },
-
   {
     id: "pm_vishwakarma",
     name_en: "PM Vishwakarma Yojana",
@@ -125,11 +142,13 @@ const schemes = [
     eligibility:
       "Traditional artisan or craftsperson working with hands and tools in one of 18 notified trades (carpenter, blacksmith, potter, tailor, goldsmith, etc.). Must be 18+ and not a government employee.",
     documents: ["आधार कार्ड", "मोबाइल नंबर (आधार लिंक्ड)", "बैंक पासबुक", "राशन कार्ड", "पेशे का स्व-घोषणा पत्र"],
+    documents_en: ["Aadhaar Card", "Mobile Number (Aadhaar Linked)", "Bank Passbook", "Ration Card", "Self-declaration of profession"],
     apply_en: "Register at pmvishwakarma.gov.in or visit nearest CSC / gram panchayat.",
     apply_hi: "pmvishwakarma.gov.in पर पंजीकरण करें या नजदीकी CSC / ग्राम पंचायत जाएं।",
-    tags: ["artisan", "rural", "urban", "sc_st_obc", "bpl"],
+    tags: ["artisan", "rural", "urban", "sc_st_obc", "bpl", "skill_training"],
+    deadline: '2025-03-31',
+    apply_link: "https://pmvishwakarma.gov.in/",
   },
-
   {
     id: "pm_matru_vandana",
     name_en: "PM Matru Vandana Yojana (PMMVY)",
@@ -139,11 +158,13 @@ const schemes = [
     eligibility:
       "Pregnant and lactating women aged 19+ for first child (any pregnancy). Must register at Anganwadi / ASHA. Central government employees already covered under maternity benefit law are excluded.",
     documents: ["आधार कार्ड", "बैंक पासबुक", "MCP कार्ड (मातृ एवं शिशु सुरक्षा)", "निवास प्रमाण पत्र"],
+    documents_en: ["Aadhaar Card", "Bank Passbook", "MCP Card (Mother & Child Protection)", "Domicile Certificate"],
     apply_en: "Register at your nearest Anganwadi Centre or apply online at pmmvy.wcd.gov.in.",
     apply_hi: "नजदीकी आंगनवाड़ी केंद्र पर पंजीकरण करें या pmmvy.wcd.gov.in पर ऑनलाइन आवेदन करें।",
-    tags: ["women", "bpl", "rural", "girl_child"],
+    tags: ["women", "bpl", "rural", "girl_child", "nutrition"],
+    deadline: 'always_open',
+    apply_link: "https://pmmvy.wcd.gov.in/",
   },
-
   {
     id: "disability_pension_nsap",
     name_en: "Indira Gandhi National Disability Pension Scheme (IGNDPS)",
@@ -153,11 +174,13 @@ const schemes = [
     eligibility:
       "Age 18–79 years. Must have 80% or more disability certified by a government doctor. Must belong to a BPL household as per SECC-2011.",
     documents: ["आधार कार्ड", "दिव्यांगता प्रमाण पत्र (80%+)", "BPL/राशन कार्ड", "बैंक पासबुक", "फोटो"],
+    documents_en: ["Aadhaar Card", "Disability Certificate (80%+)", "BPL/Ration Card", "Bank Passbook", "Photo"],
     apply_en: "Apply at your Gram Panchayat / Ward Office or through the state social welfare department portal.",
     apply_hi: "ग्राम पंचायत / वार्ड कार्यालय में या राज्य के समाज कल्याण विभाग के पोर्टल पर आवेदन करें।",
     tags: ["disabled", "bpl", "rural", "urban"],
+    deadline: 'monthly_renewal',
+    apply_link: "https://nsap.nic.in/",
   },
-
   {
     id: "old_age_pension_ignoaps",
     name_en: "Indira Gandhi National Old Age Pension Scheme (IGNOAPS)",
@@ -167,11 +190,13 @@ const schemes = [
     eligibility:
       "Age 60 years or above. Must belong to a BPL household as per SECC-2011 or state BPL list.",
     documents: ["आधार कार्ड", "आयु प्रमाण पत्र (जन्म प्रमाण/स्कूल सर्टिफिकेट)", "BPL/राशन कार्ड", "बैंक पासबुक", "फोटो"],
+    documents_en: ["Aadhaar Card", "Age Proof", "BPL/Ration Card", "Bank Passbook", "Photo"],
     apply_en: "Apply at your Gram Panchayat / Ward Office or through nsap.nic.in.",
     apply_hi: "ग्राम पंचायत / वार्ड कार्यालय में आवेदन करें या nsap.nic.in पर ऑनलाइन करें।",
     tags: ["senior", "bpl", "rural", "urban"],
+    deadline: '2025-03-31',
+    apply_link: "https://nsap.nic.in/",
   },
-
   {
     id: "pm_svanidhi",
     name_en: "PM SVANidhi – PM Street Vendor's AtmaNirbhar Nidhi",
@@ -181,11 +206,13 @@ const schemes = [
     eligibility:
       "Street vendor who was vending in urban areas on or before March 24, 2020. Must have a Certificate of Vending / Letter of Recommendation from ULB or TVC.",
     documents: ["आधार कार्ड", "वेंडिंग सर्टिफिकेट / ULB पत्र", "बैंक पासबुक", "मोबाइल नंबर", "फोटो"],
+    documents_en: ["Aadhaar Card", "Vending Certificate / ULB Letter", "Bank Passbook", "Mobile Number", "Photo"],
     apply_en: "Apply online at pmsvanidhi.mohua.gov.in or through lending institutions (banks, MFIs, SHGs).",
     apply_hi: "pmsvanidhi.mohua.gov.in पर ऑनलाइन या नजदीकी बैंक/MFI के माध्यम से आवेदन करें।",
     tags: ["street_vendor", "urban", "bpl"],
+    deadline: 'always_open',
+    apply_link: "https://pmsvanidhi.mohua.gov.in/",
   },
-
   {
     id: "kisan_credit_card",
     name_en: "Kisan Credit Card (KCC)",
@@ -195,11 +222,13 @@ const schemes = [
     eligibility:
       "Farmer (owner-cultivator, tenant farmer, share-cropper, or SHG/JLG of farmers). Fishermen and animal husbandry farmers also eligible. No income cap.",
     documents: ["आधार कार्ड", "जमीन के कागज़ (खतौनी/पट्टा)", "बैंक पासबुक", "पासपोर्ट साइज़ फोटो", "आवेदन पत्र"],
+    documents_en: ["Aadhaar Card", "Land Documents (Khatauni/Patta)", "Bank Passbook", "Passport Size Photo", "Application Form"],
     apply_en: "Apply at any bank branch, cooperative bank, or RRB. Loan is sanctioned within 14 working days.",
     apply_hi: "किसी भी बैंक शाखा, सहकारी बैंक या RRB में आवेदन करें। 14 कार्यदिवस में स्वीकृति।",
     tags: ["farmer", "rural", "bpl", "all"],
+    deadline: 'monthly_renewal',
+    apply_link: "https://www.nabard.org/",
   },
-
   {
     id: "ews_scholarship",
     name_en: "Central Sector Scholarship for EWS / General Category Students",
@@ -209,10 +238,235 @@ const schemes = [
     eligibility:
       "Belongs to Economically Weaker Section (EWS — annual family income ≤ ₹8 lakh). Scored above 80th percentile in Class 12 board exams. Enrolled in a regular degree course. Age ≤ 25 years.",
     documents: ["आधार कार्ड", "EWS प्रमाण पत्र", "12वीं की मार्कशीट", "बैंक पासबुक", "आय प्रमाण पत्र", "कॉलेज प्रवेश पत्र"],
+    documents_en: ["Aadhaar Card", "EWS Certificate", "12th Marksheet", "Bank Passbook", "Income Certificate", "College Admission Letter"],
     apply_en: "Apply via National Scholarship Portal at scholarships.gov.in before the annual deadline.",
     apply_hi: "scholarships.gov.in पर राष्ट्रीय छात्रवृत्ति पोर्टल के माध्यम से निर्धारित समयसीमा से पहले आवेदन करें।",
     tags: ["student", "ews_general", "girl_child"],
+    deadline: '2025-03-31',
+    apply_link: "https://scholarships.gov.in/",
   },
+
+  // ── 15 New Schemes ───────────────────────────────────
+  {
+    id: "pm_jandhan",
+    name_en: "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
+    name_hi: "प्रधानमंत्री जन धन योजना",
+    benefit_en: "Zero-balance savings account, RuPay debit card, and in-built accident insurance of ₹2 lakh.",
+    benefit_hi: "जीरो-बैलेंस बचत खाता, रुपे डेबिट कार्ड, और ₹2 लाख का दुर्घटना बीमा।",
+    eligibility: "Any Indian citizen aged 10 years and above who does not have any other bank account.",
+    documents: ["आधार कार्ड", "पासपोर्ट साइज़ फोटो", "मोबाइल नंबर"],
+    documents_en: ["Aadhaar Card", "Passport Size Photo", "Mobile Number"],
+    apply_en: "Visit any bank branch or Bank Mitra to open the account.",
+    apply_hi: "खाता खोलने के लिए किसी भी बैंक शाखा या बैंक मित्र से संपर्क करें।",
+    tags: ["all", "rural", "urban", "insurance"],
+    deadline: 'always_open',
+    apply_link: "https://pmjdy.gov.in/"
+  },
+  {
+    id: "atal_pension",
+    name_en: "Atal Pension Yojana (APY)",
+    name_hi: "अटल पेंशन योजना",
+    benefit_en: "Guaranteed minimum monthly pension of ₹1,000 to ₹5,000 after the age of 60.",
+    benefit_hi: "60 वर्ष की आयु के बाद ₹1,000 से ₹5,000 की गारंटीशुदा न्यूनतम मासिक पेंशन।",
+    eligibility: "Any Indian citizen aged 18 to 40 years with a savings bank account.",
+    documents: ["आधार कार्ड", "बैंक पासबुक", "मोबाइल नंबर"],
+    documents_en: ["Aadhaar Card", "Bank Passbook", "Mobile Number"],
+    apply_en: "Apply through your existing bank branch or online via internet banking.",
+    apply_hi: "अपनी बैंक शाखा के माध्यम से या इंटरनेट बैंकिंग के जरिए ऑनलाइन आवेदन करें।",
+    tags: ["all", "rural", "urban"],
+    deadline: 'monthly_renewal',
+    apply_link: "https://www.npscra.nsdl.co.in/"
+  },
+  {
+    id: "pm_jjby",
+    name_en: "PM Jeevan Jyoti Bima Yojana (PMJJBY)",
+    name_hi: "प्रधानमंत्री जीवन ज्योति बीमा योजना",
+    benefit_en: "Life insurance cover of ₹2 lakh for death due to any reason, at a premium of ₹436 per year.",
+    benefit_hi: "किसी भी कारण से मृत्यु होने पर ₹2 लाख का जीवन बीमा, केवल ₹436 प्रति वर्ष प्रीमियम पर।",
+    eligibility: "People in the age group of 18 to 50 years having a bank account who give their consent to join/enable auto-debit.",
+    documents: ["आधार कार्ड", "बैंक पासबुक", "सहमति पत्र (Auto-debit)"],
+    documents_en: ["Aadhaar Card", "Bank Passbook", "Consent Form (Auto-debit)"],
+    apply_en: "Apply at your bank branch or via your bank's net banking portal.",
+    apply_hi: "अपनी बैंक शाखा या बैंक के नेट बैंकिंग पोर्टल के माध्यम से आवेदन करें।",
+    tags: ["insurance", "all"],
+    deadline: '2025-03-31',
+    apply_link: "https://jansuraksha.gov.in/"
+  },
+  {
+    id: "pm_sby",
+    name_en: "PM Suraksha Bima Yojana (PMSBY)",
+    name_hi: "प्रधानमंत्री सुरक्षा बीमा योजना",
+    benefit_en: "Accidental death and disability insurance cover of ₹2 lakh at a premium of just ₹20 per year.",
+    benefit_hi: "दुर्घटना मृत्यु और विकलांगता पर ₹2 लाख का बीमा, केवल ₹20 प्रति वर्ष प्रीमियम पर।",
+    eligibility: "People in the age group of 18 to 70 years with a bank account.",
+    documents: ["आधार कार्ड", "बैंक पासबुक", "सहमति पत्र (Auto-debit)"],
+    documents_en: ["Aadhaar Card", "Bank Passbook", "Consent Form (Auto-debit)"],
+    apply_en: "Apply at your bank branch or via your bank's net banking portal.",
+    apply_hi: "अपनी बैंक शाखा या बैंक के नेट बैंकिंग पोर्टल के माध्यम से आवेदन करें।",
+    tags: ["insurance", "all"],
+    deadline: 'always_open',
+    apply_link: "https://jansuraksha.gov.in/"
+  },
+  {
+    id: "pmkvy",
+    name_en: "Pradhan Mantri Kaushal Vikas Yojana (PMKVY)",
+    name_hi: "प्रधानमंत्री कौशल विकास योजना",
+    benefit_en: "Free industry-relevant skill training and certification to help secure a better livelihood.",
+    benefit_hi: "बेहतर आजीविका के लिए मुफ्त उद्योग-संबंधित कौशल प्रशिक्षण और प्रमाण पत्र।",
+    eligibility: "Indian youth (15-45 years) who are unemployed, school/college dropouts.",
+    documents: ["आधार कार्ड", "पहचान पत्र", "पासपोर्ट साइज़ फोटो", "बैंक पासबुक"],
+    documents_en: ["Aadhaar Card", "Identity Card", "Passport Size Photo", "Bank Passbook"],
+    apply_en: "Register at the nearest PMKVY Training Centre or on the Skill India portal.",
+    apply_hi: "नजदीकी PMKVY प्रशिक्षण केंद्र या स्किल इंडिया पोर्टल पर पंजीकरण करें।",
+    tags: ["skill_training", "student", "urban", "rural"],
+    deadline: 'monthly_renewal',
+    apply_link: "https://www.skillindiadigital.gov.in/"
+  },
+  {
+    id: "standup_india",
+    name_en: "Stand Up India Scheme",
+    name_hi: "स्टैंड अप इंडिया योजना",
+    benefit_en: "Bank loans between ₹10 lakh and ₹1 crore to set up a greenfield enterprise.",
+    benefit_hi: "नया उद्यम स्थापित करने के लिए ₹10 लाख से ₹1 करोड़ तक का बैंक ऋण।",
+    eligibility: "SC/ST and/or women entrepreneurs above 18 years of age.",
+    documents: ["आधार कार्ड", "जाति प्रमाण पत्र", "प्रोजेक्ट रिपोर्ट", "पैन कार्ड", "बैंक पासबुक"],
+    documents_en: ["Aadhaar Card", "Caste Certificate", "Project Report", "PAN Card", "Bank Passbook"],
+    apply_en: "Apply at a bank branch or via the Stand Up India portal (standupmitra.in).",
+    apply_hi: "बैंक शाखा में या स्टैंड अप इंडिया पोर्टल (standupmitra.in) के माध्यम से आवेदन करें।",
+    tags: ["business", "women", "sc_st_obc"],
+    deadline: '2025-03-31',
+    apply_link: "https://www.standupmitra.in/"
+  },
+  {
+    id: "bbbp",
+    name_en: "Beti Bachao Beti Padhao",
+    name_hi: "बेटी बचाओ बेटी पढ़ाओ",
+    benefit_en: "Promotes girl child education, prevents gender-biased sex selective elimination, and ensures protection of the girl child.",
+    benefit_hi: "बालिकाओं की शिक्षा को बढ़ावा, कन्या भ्रूण हत्या पर रोक और बालिकाओं की सुरक्षा सुनिश्चित करना।",
+    eligibility: "Families with girl children. It is a national campaign combined with specific state-level incentives.",
+    documents: ["बालिका का जन्म प्रमाण पत्र", "माता-पिता का आधार कार्ड", "स्कूल प्रवेश प्रमाण पत्र"],
+    documents_en: ["Girl Child Birth Certificate", "Parents Aadhaar Card", "School Admission Certificate"],
+    apply_en: "Benefits are delivered through local Anganwadi centres and government schools.",
+    apply_hi: "लाभ स्थानीय आंगनवाड़ी केंद्रों और सरकारी स्कूलों के माध्यम से दिए जाते हैं।",
+    tags: ["girl_child", "women", "all"],
+    deadline: 'always_open',
+    apply_link: "https://wcd.nic.in/"
+  },
+  {
+    id: "mid_day_meal",
+    name_en: "Mid Day Meal Scheme (PM POSHAN)",
+    name_hi: "मध्याह्न भोजन योजना (पीएम पोषण)",
+    benefit_en: "Free hot cooked meals for school children to improve nutritional status and attendance.",
+    benefit_hi: "स्कूली बच्चों के पोषण स्तर और उपस्थिति में सुधार के लिए मुफ्त पका हुआ भोजन।",
+    eligibility: "Children studying in Classes 1 to 8 of Government, Government-aided schools, and Madrasas.",
+    documents: ["स्कूल प्रवेश प्रमाण पत्र", "आधार कार्ड"],
+    documents_en: ["School Admission Certificate", "Aadhaar Card"],
+    apply_en: "Automatically provided to students enrolled in eligible schools.",
+    apply_hi: "पात्र स्कूलों में नामांकित छात्रों को स्वतः प्रदान किया जाता है।",
+    tags: ["student", "nutrition", "rural", "urban"],
+    deadline: 'monthly_renewal'
+  },
+  {
+    id: "pm_poshan_abhiyan",
+    name_en: "PM Poshan Abhiyaan (National Nutrition Mission)",
+    name_hi: "पीएम पोषण अभियान (राष्ट्रीय पोषण मिशन)",
+    benefit_en: "Reduces stunting, under-nutrition, and anemia among children, adolescent girls, and women.",
+    benefit_hi: "बच्चों, किशोरियों और महिलाओं में कुपोषण और एनीमिया को कम करना।",
+    eligibility: "Children under 6 years, pregnant women, lactating mothers, and adolescent girls.",
+    documents: ["आधार कार्ड", "MCP कार्ड (मातृ एवं शिशु सुरक्षा)", "आंगनवाड़ी पंजीकरण"],
+    documents_en: ["Aadhaar Card", "MCP Card (Mother & Child Protection)", "Anganwadi Registration"],
+    apply_en: "Register at your local Anganwadi Centre.",
+    apply_hi: "अपने स्थानीय आंगनवाड़ी केंद्र पर पंजीकरण करें।",
+    tags: ["nutrition", "girl_child", "women", "rural"],
+    deadline: '2025-03-31'
+  },
+  {
+    id: "jsy",
+    name_en: "Janani Suraksha Yojana (JSY)",
+    name_hi: "जननी सुरक्षा योजना",
+    benefit_en: "Cash assistance (₹1400 rural, ₹1000 urban) to pregnant women for institutional delivery.",
+    benefit_hi: "संस्थागत प्रसव के लिए गर्भवती महिलाओं को नकद सहायता (ग्रामीण ₹1400, शहरी ₹1000)।",
+    eligibility: "Pregnant women from BPL households delivering in government health facilities or accredited private hospitals.",
+    documents: ["आधार कार्ड", "BPL/राशन कार्ड", "MCP कार्ड", "बैंक पासबुक"],
+    documents_en: ["Aadhaar Card", "BPL/Ration Card", "MCP Card", "Bank Passbook"],
+    apply_en: "Register with ASHA worker or local government health centre.",
+    apply_hi: "ASHA कार्यकर्ता या स्थानीय सरकारी स्वास्थ्य केंद्र में पंजीकरण करें।",
+    tags: ["women", "bpl", "nutrition", "rural", "urban"],
+    deadline: 'always_open'
+  },
+  {
+    id: "pmgkay",
+    name_en: "PM Garib Kalyan Anna Yojana (Free Ration)",
+    name_hi: "पीएम गरीब कल्याण अन्न योजना (मुफ्त राशन)",
+    benefit_en: "5 kg of free foodgrains (wheat/rice) per person per month.",
+    benefit_hi: "प्रति व्यक्ति प्रति माह 5 किलो मुफ्त खाद्यान्न (गेहूं/चावल)।",
+    eligibility: "All beneficiaries covered under the National Food Security Act (NFSA) - Antyodaya Anna Yojana (AAY) and Priority Households (PHH).",
+    documents: ["राशन कार्ड", "आधार कार्ड"],
+    documents_en: ["Ration Card", "Aadhaar Card"],
+    apply_en: "Collect from your designated Fair Price Shop (Ration Shop).",
+    apply_hi: "अपनी नामित उचित मूल्य की दुकान (राशन की दुकान) से प्राप्त करें।",
+    tags: ["food_security", "bpl", "rural", "urban"],
+    deadline: 'monthly_renewal'
+  },
+  {
+    id: "ddu_gky",
+    name_en: "Deen Dayal Upadhyaya Grameen Kaushalya Yojana (DDU-GKY)",
+    name_hi: "दीन दयाल उपाध्याय ग्रामीण कौशल्य योजना",
+    benefit_en: "Placement-linked skill training for rural youth to secure regular minimum-wage jobs.",
+    benefit_hi: "ग्रामीण युवाओं के लिए प्लेसमेंट-लिंक्ड कौशल प्रशिक्षण ताकि उन्हें नियमित रोजगार मिल सके।",
+    eligibility: "Rural youth from poor families in the age group of 15 to 35 years (up to 45 years for women/SC/ST/PWD).",
+    documents: ["आधार कार्ड", "BPL/राशन कार्ड", "शैक्षिक प्रमाण पत्र", "जाति प्रमाण पत्र", "पासपोर्ट साइज़ फोटो"],
+    documents_en: ["Aadhaar Card", "BPL/Ration Card", "Educational Certificate", "Caste Certificate", "Passport Size Photo"],
+    apply_en: "Contact Gram Panchayat or nearby DDU-GKY training centre.",
+    apply_hi: "ग्राम पंचायत या नजदीकी DDU-GKY प्रशिक्षण केंद्र से संपर्क करें।",
+    tags: ["skill_training", "rural", "bpl", "sc_st_obc", "student"],
+    deadline: '2025-03-31'
+  },
+  {
+    id: "pm_fby",
+    name_en: "PM Fasal Bima Yojana (PMFBY)",
+    name_hi: "प्रधानमंत्री फसल बीमा योजना",
+    benefit_en: "Crop insurance against natural calamities, pests, and diseases at very low premiums (1.5% to 2%).",
+    benefit_hi: "प्राकृतिक आपदाओं, कीटों और बीमारियों से फसल के नुकसान पर कम प्रीमियम (1.5% से 2%) पर बीमा।",
+    eligibility: "All farmers including sharecroppers and tenant farmers growing notified crops.",
+    documents: ["आधार कार्ड", "जमीन के कागज़ (खतौनी/पट्टा)", "बैंक पासबुक", "बुवाई का प्रमाण"],
+    documents_en: ["Aadhaar Card", "Land Documents (Khatauni/Patta)", "Bank Passbook", "Proof of Sowing"],
+    apply_en: "Apply at a bank branch, CSC, or online at pmfby.gov.in during the enrollment window.",
+    apply_hi: "नामांकन अवधि के दौरान बैंक शाखा, CSC या pmfby.gov.in पर ऑनलाइन आवेदन करें।",
+    tags: ["farmer", "insurance", "rural"],
+    deadline: 'always_open',
+    apply_link: "https://pmfby.gov.in/"
+  },
+  {
+    id: "soil_health_card",
+    name_en: "Soil Health Card Scheme",
+    name_hi: "मृदा स्वास्थ्य कार्ड योजना",
+    benefit_en: "Provides farmers with a Soil Health Card containing crop-wise recommendations of nutrients and fertilizers.",
+    benefit_hi: "किसानों को उनकी मिट्टी की उर्वरता और खाद-उर्वरक की सिफारिशों वाला मृदा स्वास्थ्य कार्ड प्रदान करना।",
+    eligibility: "All farmers are eligible to have their soil tested.",
+    documents: ["आधार कार्ड", "जमीन का विवरण", "मोबाइल नंबर"],
+    documents_en: ["Aadhaar Card", "Land Details", "Mobile Number"],
+    apply_en: "Submit soil samples to the nearest Soil Testing Laboratory or agriculture department official.",
+    apply_hi: "नजदीकी मृदा परीक्षण प्रयोगशाला या कृषि विभाग के अधिकारी को मिट्टी के नमूने जमा करें।",
+    tags: ["farmer", "rural"],
+    deadline: 'monthly_renewal',
+    apply_link: "https://soilhealth.dac.gov.in/"
+  },
+  {
+    id: "nrlm",
+    name_en: "National Rural Livelihood Mission (NRLM - Aajeevika)",
+    name_hi: "राष्ट्रीय ग्रामीण आजीविका मिशन (NRLM - आजीविका)",
+    benefit_en: "Financial support, revolving fund, and capacity building for women Self Help Groups (SHGs).",
+    benefit_hi: "महिला स्वयं सहायता समूहों (SHG) को वित्तीय सहायता, रिवॉल्विंग फंड और क्षमता निर्माण।",
+    eligibility: "Women from rural poor households. Should be a part of or willing to form a Self Help Group.",
+    documents: ["आधार कार्ड", "BPL/राशन कार्ड", "बैंक पासबुक", "फोटो"],
+    documents_en: ["Aadhaar Card", "BPL/Ration Card", "Bank Passbook", "Photo"],
+    apply_en: "Contact Gram Panchayat or local ASHA / Anganwadi worker to join an SHG.",
+    apply_hi: "SHG में शामिल होने के लिए ग्राम पंचायत या स्थानीय ASHA / आंगनवाड़ी कार्यकर्ता से संपर्क करें।",
+    tags: ["women", "shg", "rural", "bpl"],
+    deadline: '2025-03-31',
+    apply_link: "https://aajeevika.gov.in/"
+  }
 ];
 
 export default schemes;

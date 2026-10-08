@@ -16,5 +16,5 @@ The React Compiler is not enabled on this template because of its impact on dev 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
 
 ## Backend Integration
-Requires sarkari-saathi-backend running on port 8000 for RAG-powered results.
+Requires sarkari-saathi-backend running on port 8000 for RAG-powered results. 
 Falls back to direct Gemini API / MyScheme API if backend is unavailable.

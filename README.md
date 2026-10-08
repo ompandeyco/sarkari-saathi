@@ -18,3 +18,4 @@ If you are developing a production application, we recommend using TypeScript wi
 ## Backend Integration
 Requires sarkari-saathi-backend running on port 8000 for RAG-powered results. 
 Falls back to direct Gemini API / MyScheme API if backend is unavailable.
+ 
